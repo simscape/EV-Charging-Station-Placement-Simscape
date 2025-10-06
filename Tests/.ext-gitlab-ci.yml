@@ -1,0 +1,14 @@
+# GitLab CI configuration file
+
+# Copyright 2025 The MathWorks, Inc.
+
+stages:
+    - verify
+
+ExternalTests:
+    stage: verify
+    tags:
+        - long-jobs
+    script:
+    - echo "*** Running tests in R2025a ***"
+    - mw -using R2025a matlab -batch "openProject('EVChargingStationPlacementWithSimscape.prj'); testRunnerEVChargingStationPlacement;"

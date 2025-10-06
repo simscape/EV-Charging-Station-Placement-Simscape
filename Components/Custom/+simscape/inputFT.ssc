@@ -1,0 +1,23 @@
+component inputFT
+    % Calculate output waveform for specified frequency and phase inputs
+
+    % Copyright 2025 The MathWorks, Inc.
+    
+    inputs
+        amplitude; % A:left
+        phase; % phi:left
+    end
+    
+    outputs
+        out; % out:right
+    end
+    
+    parameters
+        frequency = { 60, 'Hz' }; % Frequency of the voltage signal
+    end
+    
+    equations
+            % Calculate the voltage output
+            out == amplitude*sin(2*pi*frequency*time + phase);
+    end
+end

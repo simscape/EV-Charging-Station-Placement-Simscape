@@ -1,0 +1,72 @@
+component threePhaseMutualInductor
+% Three-Phase Mutual Inductor :1.0
+% Models a three-phase mutual inductor.
+%
+%   V1 = L11*dI1/dt + L12*dI2/dt + L13*dI3/dt + R11*i1 + R12*i2 + R13*i3
+%
+%   V2 = L21*dI1/dt + L22*dI2/dt + L23*dI3/dt + R21*i1 + R22*i2 + R23*i3
+%
+%   V3 = L31*dI1/dt + L32*dI2/dt + L33*dI3/dt + R31*i1 + R32*i2 + R33*i3
+%
+% Copyright 2025 The MathWorks, Inc.
+
+nodes
+    p1 = foundation.electrical.electrical; % 1+:left
+    n1 = foundation.electrical.electrical; % 1-:right
+    p2 = foundation.electrical.electrical; % 2+:left
+    n2 = foundation.electrical.electrical; % 2-:right
+    p3 = foundation.electrical.electrical; % 3+:left
+    n3 = foundation.electrical.electrical; % 3-:right
+end
+
+parameters
+    L11 = { 1, 'H' };      % Inductance L11
+    L12 = { 0.1, 'H' };    % Inductance L12
+    L13 = { 0.1, 'H' };    % Inductance L13
+    L21 = { 0.1, 'H' };    % Inductance L21
+    L22 = { 1, 'H' };      % Inductance L22
+    L23 = { 0.1, 'H' };    % Inductance L23
+    L31 = { 0.1, 'H' };    % Inductance L31
+    L32 = { 0.1, 'H' };    % Inductance L32
+    L33 = { 1, 'H' };      % Inductance L33
+    R11 = { 1, 'Ohm' }     % Resistance R11
+    R12 = { 0.1, 'Ohm' }   % Resistance R12
+    R13 = { 0.1, 'Ohm' }   % Resistance R13
+    R21 = { 1, 'Ohm' }     % Resistance R21
+    R22 = { 0.1, 'Ohm' }   % Resistance R22
+    R23 = { 0.1, 'Ohm' }   % Resistance R23
+    R31 = { 1, 'Ohm' }     % Resistance R31
+    R32 = { 0.1, 'Ohm' }   % Resistance R32
+    R33 = { 0.1, 'Ohm' }   % Resistance R33
+end
+
+variables
+    i1 = {value = { 0, 'A' }, priority = priority.high}; % phase A current
+    i2 = {value = { 0, 'A' }, priority = priority.high}; % phase B current
+    i3 = {value = { 0, 'A' }, priority = priority.high}; % phase C current
+    v1 = { 0, 'V' }; % phase A voltage
+    v2 = { 0, 'V' }; % phase B voltage
+    v3 = { 0, 'V' }; % phase C voltage
+end
+
+branches
+    i1 : p1.i -> n1.i;
+    i2 : p2.i -> n2.i;
+    i3 : p3.i -> n3.i;
+end
+
+equations
+    assert(L11>0)
+    assert(L22>0)
+    assert(L33>0)
+    assert(R11>0)
+    assert(R22>0)
+    assert(R33>0)
+    v1 == p1.v - n1.v;
+    v2 == p2.v - n2.v;
+    v3 == p3.v - n3.v;
+    v1 == L11*i1.der + L12*i2.der + L13*i3.der + R11*i1 + R12*i2 +R13*i3;
+    v2 == L21*i1.der + L22*i2.der + L23*i3.der + R21*i1 + R22*i2 +R23*i3;
+    v3 == L31*i1.der + L32*i2.der + L33*i3.der + R31*i1 + R32*i2 +R33*i3;
+end
+end
