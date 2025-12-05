@@ -3,13 +3,13 @@ function [fromTo,location] = identifyOLTC
 
 % Copyright 2025 The MathWorks, Inc.
 
-[~,~,raw] = xlsread('regulatorData.xls','Sheet1'); %#ok<*XLSRD>
+raw = readcell('regulatorData.xls'); 
 
 % find line segments that the OLTC will be placed in
 
-lineSegmentIdx = strcmp(raw(:,1),{'Line Segment: '});
+lineSegmentIdx = strcmp(raw(:,1),{'Line Segment:'});
 locationIdx = strcmp(raw(:,1),{'Location:'});
-regulatorIDIdx = strcmp(raw(:,1),{'Regulator ID: '});
+regulatorIDIdx = strcmp(raw(:,1),{'Regulator ID:'});
 
 lineSegment = raw(lineSegmentIdx,3);
 location = raw(locationIdx,3); %#ok<*NASGU>
