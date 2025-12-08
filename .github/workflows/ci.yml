@@ -56,7 +56,8 @@ jobs:
             Global_Optimization_Toolbox
             Parallel_Computing_Toolbox
 
-      - name: Run tests
-        uses: matlab-actions/run-command@v2
+        
+      - name: Run MATLAB command with Xvfb
+        uses: coactions/setup-xvfb@v1
         with:
-          command: openProject(pwd); testRunnerEVChargingStationPlacement;
+          run: matlab -batch "openProject(pwd); testRunnerEVChargingStationPlacement;"
