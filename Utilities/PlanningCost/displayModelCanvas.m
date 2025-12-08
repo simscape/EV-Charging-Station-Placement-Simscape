@@ -13,8 +13,10 @@ cd(projRootPath.RootFolder);
 cd Overview;
 cd Images;
 
-print(['-s',nameValArg.ModelName],'-djpeg',['TopLevelModel','.jpg']);
-imshow("TopLevelModel.jpg")
-cd(projRootPath.RootFolder);
+if usejava('awt')
+    print(['-s',nameValArg.ModelName],'-djpeg',['TopLevelModel','.jpg']);
+    imshow("TopLevelModel.jpg")
+    cd(projRootPath.RootFolder);
+end
 
 end
